@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About ChartLore - Learn Chart Patterns the Right Way</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About ChartLore: a free, educational site focused on classical chart patterns, market structure, and risk-first trading foundations.">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0a0f1a;
+      color: #e5e7eb;
+    }
+
+    a {
+      text-decoration: none;
+      color: #9ca3af;
+    }
+
+    a:hover {
+      color: #d4a843;
+    }
+
+    .site-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: bold;
+      color: #f9fafb;
+      letter-spacing: 0.04em;
+    }
+
+    .logo-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: radial-gradient(circle at 20% 20%, #facc6b, #d4a843 40%, #0a0f1a 75%);
+      border: 1px solid #fbbf24;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.6), 0 4px 10px rgba(0,0,0,0.7);
+    }
+
+    .logo-icon-line {
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      bottom: 6px;
+      height: 2px;
+      background: linear-gradient(90deg, #22c55e, #f97316);
+      transform: skewX(-16deg);
+      box-shadow: 0 0 6px rgba(34,197,94,0.8);
+    }
+
+    .logo-text-main {
+      font-size: 1.05rem;
+    }
+
+    .logo-text-sub {
+      font-size: 0.7rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+    }
+
+    header {
+      background: #050814;
+      border-bottom: 1px solid #1f2933;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.55);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0;
+      background: #d4a843;
+      transition: width 0.18s ease-out;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a.active {
+      color: #f9fafb;
+      font-weight: 600;
+    }
+
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 20px 40px 20px;
+      flex: 1;
+    }
+
+    .page-kicker {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #9ca3af;
+      margin-bottom: 8px;
+    }
+
+    .page-title {
+      font-size: 2rem;
+      color: #f9fafb;
+      margin: 0 0 8px 0;
+    }
+
+    .page-subtitle {
+      font-size: 0.98rem;
+      color: #d1d5db;
+      margin: 0 0 22px 0;
+      max-width: 760px;
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr);
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .section-block {
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      color: #f9fafb;
+      margin: 0 0 8px 0;
+    }
+
+    .section-body {
+      font-size: 0.95rem;
+      color: #d1d5db;
+      line-height: 1.6;
+    }
+
+    .section-body p {
+      margin: 0 0 10px 0;
+    }
+
+    .section-body ul {
+      margin: 0 0 10px 18px;
+      padding: 0;
+    }
+
+    .section-body li {
+      margin-bottom: 6px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .pill {
+      font-size: 0.8rem;
+      border-radius: 999px;
+      border: 1px solid #273549;
+      padding: 3px 9px;
+      background: rgba(8,12,24,0.9);
+      color: #9ca3af;
+    }
+
+    .highlight-box {
+      background: #050814;
+      border-radius: 10px;
+      border: 1px solid #1f2933;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: #d1d5db;
+      margin-bottom: 18px;
+    }
+
+    .highlight-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #fbbf24;
+      margin-bottom: 4px;
+    }
+
+    .sidebar {
+      background: #050814;
+      border-radius: 10px;
+      border: 1px solid #1f2933;
+      padding: 14px;
+      font-size: 0.88rem;
+    }
+
+    .sidebar-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #f9fafb;
+      margin-bottom: 6px;
+    }
+
+    .sidebar-sub {
+      font-size: 0.86rem;
+      color: #9ca3af;
+      margin-bottom: 10px;
+    }
+
+    .sidebar-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 8px 0;
+      font-size: 0.86rem;
+    }
+
+    .sidebar-list li {
+      margin-bottom: 6px;
+    }
+
+    .sidebar-list a {
+      color: #d1d5db;
+    }
+
+    .sidebar-list a:hover {
+      color: #d4a843;
+    }
+
+    .sidebar-note {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-top: 6px;
+    }
+
+    footer {
+      border-top: 1px solid #1f2933;
+      background: #050814;
+      padding: 14px 20px;
+      font-size: 0.85rem;
+      color: #9ca3af;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.7);
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .about-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+    }
+  </style>
+
+  <!-- Meta/Facebook Pixel placeholder (commented out). -->
+  <!--
+  <script>
+    // fbq('init', 'YOUR_PIXEL_ID');
+    // fbq('track', 'PageView');
+  </script>
+  -->
+</head>
+<body>
+  <div class="site-wrapper">
+    <header>
+      <div class="nav">
+        <div class="logo">
+          <div class="logo-icon">
+            <div class="logo-icon-line"></div>
+          </div>
+          <div>
+            <div class="logo-text-main">ChartLore</div>
+            <div class="logo-text-sub">Master chart patterns</div>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="academy.html">Academy</a>
+          <a href="patterns.html">Patterns</a>
+          <a href="blog.html">Blog</a>
+          <a href="about.html" class="active">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <header>
+        <div class="page-kicker">Behind the site</div>
+        <h1 class="page-title">About ChartLore</h1>
+        <p class="page-subtitle">
+          ChartLore is a small, focused project: free education on chart patterns and market structure
+          without the usual noise, hype, or signal‑selling.
+        </p>
+      </header>
+
+      <div class="about-layout">
+        <section>
+          <div class="highlight-box">
+            <div class="highlight-label">Mission</div>
+            ChartLore exists to help newer and self‑taught traders build a solid base in
+            chart reading, so they stop jumping between random patterns and start thinking
+            in terms of structure, risk and repeatable setups.
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-title">What ChartLore is</h2>
+            <div class="section-body">
+              <p>
+                ChartLore is a static, no‑login website that walks you through the core ideas
+                behind classical chart patterns, market structure, and risk‑first trading.
+                Everything is written in plain language, with a focus on understanding rather
+                than memorising names.
+              </p>
+              <p>
+                The site is designed to be light and fast: simple HTML, CSS and a small amount
+                of JavaScript so you can read, take notes and build your own playbook without
+                being distracted by pop‑ups or dashboards.
+              </p>
+              <div class="pill-row">
+                <span class="pill">Free to use</span>
+                <span class="pill">No accounts</span>
+                <span class="pill">Education only</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-title">Who it is for</h2>
+            <div class="section-body">
+              <p>ChartLore is built for traders who:</p>
+              <ul>
+                <li>Are new or self‑taught and want a clear foundation instead of scattered videos.</li>
+                <li>Prefer to think in charts and structure, not news headlines.</li>
+                <li>Want straight talk on risk and trade management, not “guaranteed” strategies.</li>
+              </ul>
+              <p>
+                You can use the Academy as a structured path, or dip into specific sections like
+                the Patterns page and blog when you need a quick refresh.
+              </p>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-title">How to use the site</h2>
+            <div class="section-body">
+              <p>One simple way to get value from ChartLore:</p>
+              <ul>
+                <li>Start with the <a href="academy.html">Academy</a> foundations modules.</li>
+                <li>Read through the <a href="patterns.html">Classical Patterns</a> page and pick a few patterns to focus on.</li>
+                <li>Take screenshots of your own charts and mark the patterns you think you see.</li>
+                <li>Log your ideas and trades using the prompts from the <a href="blog.html">Blog</a> page.</li>
+              </ul>
+              <p>
+                Over time, this turns into your own pattern playbook instead of a collection of random screenshots.
+              </p>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-title">What ChartLore is not</h2>
+            <div class="section-body">
+              <p>
+                ChartLore does <strong>not</strong> provide trade alerts, tips, or personalised financial advice.
+                Nothing on this site is a recommendation to buy or sell any instrument.
+              </p>
+              <p>
+                Patterns and examples on the site are for education only. Markets carry risk, and
+                you are responsible for your own decisions, risk management and position sizing.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <aside class="sidebar">
+          <div class="sidebar-title">Quick links</div>
+          <div class="sidebar-sub">
+            Use these shortcuts to move around the site.
+          </div>
+          <ul class="sidebar-list">
+            <li><a href="index.html">Home – overview of what you’ll learn</a></li>
+            <li><a href="academy.html">Academy – structured modules</a></li>
+            <li><a href="patterns.html">Patterns – detailed explanations</a></li>
+            <li><a href="blog.html">Blog – notes & ideas</a></li>
+            <li><a href="contact.html">Contact – reach out</a></li>
+          </ul>
+
+          <hr style="border:none;border-top:1px solid #1f2933;margin:10px 0;">
+
+          <div class="sidebar-title">Project notes</div>
+          <div class="sidebar-note">
+            ChartLore is intentionally simple on the tech side so it can be hosted cheaply
+            on static hosts like Cloudflare Pages or Vercel, and extended later without
+            rebuilding the whole stack.
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div>© <span id="year"></span> ChartLore. Learn charts the smart way.</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="academy.html">Academy</a>
+          <a href="patterns.html">Patterns</a>
+          <a href="blog.html">Blog</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var span = document.getElementById('year');
+      if (span) span.textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact ChartLore - Get in Touch</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact ChartLore with questions, feedback, or ideas for new lessons on chart patterns and trading education.">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0a0f1a;
+      color: #e5e7eb;
+    }
+
+    a {
+      text-decoration: none;
+      color: #9ca3af;
+    }
+
+    a:hover {
+      color: #d4a843;
+    }
+
+    .site-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: bold;
+      color: #f9fafb;
+      letter-spacing: 0.04em;
+    }
+
+    .logo-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: radial-gradient(circle at 20% 20%, #facc6b, #d4a843 40%, #0a0f1a 75%);
+      border: 1px solid #fbbf24;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.6), 0 4px 10px rgba(0,0,0,0.7);
+    }
+
+    .logo-icon-line {
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      bottom: 6px;
+      height: 2px;
+      background: linear-gradient(90deg, #22c55e, #f97316);
+      transform: skewX(-16deg);
+      box-shadow: 0 0 6px rgba(34,197,94,0.8);
+    }
+
+    .logo-text-main {
+      font-size: 1.05rem;
+    }
+
+    .logo-text-sub {
+      font-size: 0.7rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+    }
+
+    header {
+      background: #050814;
+      border-bottom: 1px solid #1f2933;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.55);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0;
+      background: #d4a843;
+      transition: width 0.18s ease-out;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a.active {
+      color: #f9fafb;
+      font-weight: 600;
+    }
+
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 20px 40px 20px;
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .contact-wrapper {
+      max-width: 640px;
+      width: 100%;
+    }
+
+    .page-kicker {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #9ca3af;
+      margin-bottom: 8px;
+      text-align: left;
+    }
+
+    .page-title {
+      font-size: 2rem;
+      color: #f9fafb;
+      margin: 0 0 8px 0;
+      text-align: left;
+    }
+
+    .page-subtitle {
+      font-size: 0.96rem;
+      color: #d1d5db;
+      margin: 0 0 20px 0;
+      max-width: 520px;
+    }
+
+    .contact-card {
+      background: #050814;
+      border-radius: 12px;
+      border: 1px solid #1f2933;
+      padding: 18px 18px 16px 18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+    }
+
+    .contact-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .contact-info {
+      font-size: 0.9rem;
+      color: #d1d5db;
+    }
+
+    .contact-info p {
+      margin: 0 0 8px 0;
+    }
+
+    .contact-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      border-radius: 999px;
+      border: 1px solid #273549;
+      padding: 3px 9px;
+      background: rgba(8,12,24,0.9);
+      color: #9ca3af;
+    }
+
+    form {
+      font-size: 0.9rem;
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 4px;
+      color: #e5e7eb;
+      font-size: 0.86rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #273549;
+      background: #0a0f1a;
+      color: #e5e7eb;
+      font-size: 0.9rem;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #d4a843;
+      box-shadow: 0 0 0 1px rgba(212,168,67,0.6);
+    }
+
+    .two-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .helper-text {
+      font-size: 0.78rem;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+
+    .btn-primary {
+      background: #d4a843;
+      color: #0a0f1a;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary:hover {
+      background: #e1b95b;
+    }
+
+    .status-msg {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-top: 6px;
+    }
+
+    footer {
+      border-top: 1px solid #1f2933;
+      background: #050814;
+      padding: 14px 20px;
+      font-size: 0.85rem;
+      color: #9ca3af;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.7);
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 800px) {
+      .contact-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+    }
+  </style>
+
+  <!-- Meta/Facebook Pixel placeholder (commented out). -->
+  <!--
+  <script>
+    // fbq('init', 'YOUR_PIXEL_ID');
+    // fbq('track', 'PageView');
+  </script>
+  -->
+</head>
+<body>
+  <div class="site-wrapper">
+    <header>
+      <div class="nav">
+        <div class="logo">
+          <div class="logo-icon">
+            <div class="logo-icon-line"></div>
+          </div>
+          <div>
+            <div class="logo-text-main">ChartLore</div>
+            <div class="logo-text-sub">Master chart patterns</div>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="academy.html">Academy</a>
+          <a href="patterns.html">Patterns</a>
+          <a href="blog.html">Blog</a>
+          <a href="about.html">About</a>
+          <a href="contact.html" class="active">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="contact-wrapper">
+        <div class="page-kicker">Questions, ideas, feedback</div>
+        <h1 class="page-title">Contact ChartLore</h1>
+        <p class="page-subtitle">
+          Use this form to send questions, suggestions, or ideas for new lessons.
+          Messages go straight to the inbox connected to this site via Web3Forms.
+        </p>
+
+        <div class="contact-card">
+          <div class="contact-row">
+            <div class="contact-info">
+              <p>
+                Please keep messages focused on education: chart patterns, market structure,
+                risk, and how to make the learning path more useful.
+              </p>
+              <p>
+                No trade recommendations will be given in reply. Markets carry risk and you are
+                always responsible for your own decisions.
+              </p>
+              <div class="contact-pill-row">
+                <span class="pill">Education only</span>
+                <span class="pill">No signals</span>
+                <span class="pill">No spam</span>
+              </div>
+            </div>
+
+            <!-- Contact form using Web3Forms -->
+            <form action="https://api.web3forms.com/submit" method="POST">
+              <!-- Your real Web3Forms access key -->
+              <input type="hidden" name="access_key" value="6f26099d-e01a-4f6e-8394-5ca264db52e8">
+
+              <!-- Optional: email subject line -->
+              <input type="hidden" name="subject" value="New message from ChartLore contact form">
+
+              <!-- Optional: redirect URL after success (keep empty to stay on page) -->
+              <!-- <input type="hidden" name="redirect" value="https://yourdomain.com/thank-you.html"> -->
+
+              <div class="two-cols">
+                <div class="field">
+                  <label for="name">Name</label>
+                  <input type="text" id="name" name="name" placeholder="Your name" required>
+                </div>
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="topic">Topic</label>
+                <input type="text" id="topic" name="topic" placeholder="E.g. Head & shoulders lesson idea" required>
+              </div>
+
+              <div class="field">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="Write your question or suggestion..." required></textarea>
+                <div class="helper-text">
+                  Please do not include passwords, account numbers or highly sensitive data.
+                </div>
+              </div>
+
+              <!-- Simple spam honeypot (humans will leave this empty) -->
+              <input type="checkbox" name="botcheck" style="display:none">
+
+              <button type="submit" class="btn-primary">Send message</button>
+              <div class="status-msg">
+                After this, successful submissions will be emailed to the address you configured with Web3Forms.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div>© <span id="year"></span> ChartLore. Learn charts the smart way.</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="academy.html">Academy</a>
+          <a href="patterns.html">Patterns</a>
+          <a href="blog.html">Blog</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var span = document.getElementById('year');
+      if (span) span.textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

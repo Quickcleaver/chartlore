@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ChartLore Blog - Chart Notes & Playbook Ideas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ChartLore Blog - short, practical notes on chart patterns, trade reviews, and playbook building for stock and crypto traders.">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0a0f1a;
+      color: #e5e7eb;
+    }
+
+    a {
+      text-decoration: none;
+      color: #9ca3af;
+    }
+
+    a:hover {
+      color: #d4a843;
+    }
+
+    .site-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: bold;
+      color: #f9fafb;
+      letter-spacing: 0.04em;
+    }
+
+    .logo-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: radial-gradient(circle at 20% 20%, #facc6b, #d4a843 40%, #0a0f1a 75%);
+      border: 1px solid #fbbf24;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.6), 0 4px 10px rgba(0,0,0,0.7);
+    }
+
+    .logo-icon-line {
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      bottom: 6px;
+      height: 2px;
+      background: linear-gradient(90deg, #22c55e, #f97316);
+      transform: skewX(-16deg);
+      box-shadow: 0 0 6px rgba(34,197,94,0.8);
+    }
+
+    .logo-text-main {
+      font-size: 1.05rem;
+    }
+
+    .logo-text-sub {
+      font-size: 0.7rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+    }
+
+    header {
+      background: #050814;
+      border-bottom: 1px solid #1f2933;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.55);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0;
+      background: #d4a843;
+      transition: width 0.18s ease-out;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a.active {
+      color: #f9fafb;
+      font-weight: 600;
+    }
+
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 20px 40px 20px;
+      flex: 1;
+    }
+
+    .page-kicker {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #9ca3af;
+      margin-bottom: 8px;
+    }
+
+    .page-title {
+      font-size: 2rem;
+      color: #f9fafb;
+      margin: 0 0 8px 0;
+    }
+
+    .page-subtitle {
+      font-size: 0.98rem;
+      color: #d1d5db;
+      margin: 0 0 18px 0;
+      max-width: 760px;
+    }
+
+    .blog-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: #9ca3af;
+      margin-bottom: 22px;
+    }
+
+    .meta-pill {
+      border-radius: 999px;
+      border: 1px solid #273549;
+      padding: 4px 10px;
+      background: #050814;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr);
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .post-card {
+      background: #111927;
+      border-radius: 12px;
+      border: 1px solid #1f2933;
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: 14px;
+      padding: 10px 12px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .post-number {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fbbf24;
+      opacity: 0.9;
+      margin-bottom: 6px;
+    }
+
+    .post-thumb {
+      width: 100%;
+      height: 70px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #1f2933, #111827);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      text-align: center;
+      padding: 6px;
+      box-sizing: border-box;
+    }
+
+    .post-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .post-title {
+      font-size: 1rem;
+      color: #f9fafb;
+      margin: 0;
+    }
+
+    .post-excerpt {
+      font-size: 0.9rem;
+      color: #d1d5db;
+      margin: 0;
+    }
+
+    .post-meta {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .post-meta span {
+      border-radius: 999px;
+      border: 1px solid #273549;
+      padding: 2px 7px;
+      background: rgba(8,12,24,0.9);
+    }
+
+    .post-footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 0.82rem;
+    }
+
+    .post-link {
+      color: #d4a843;
+      font-weight: 600;
+    }
+
+    .sidebar {
+      background: #050814;
+      border-radius: 10px;
+      border: 1px solid #1f2933;
+      padding: 14px;
+      font-size: 0.88rem;
+    }
+
+    .sidebar-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #f9fafb;
+      margin-bottom: 6px;
+    }
+
+    .sidebar-sub {
+      font-size: 0.86rem;
+      color: #9ca3af;
+      margin-bottom: 10px;
+    }
+
+    .sidebar-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 10px 0;
+      font-size: 0.86rem;
+    }
+
+    .sidebar-list li {
+      margin-bottom: 6px;
+    }
+
+    .sidebar-list a {
+      color: #d1d5db;
+    }
+
+    .sidebar-list a:hover {
+      color: #d4a843;
+    }
+
+    .sidebar-note {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-top: 6px;
+    }
+
+    footer {
+      border-top: 1px solid #1f2933;
+      background: #050814;
+      padding: 14px 20px;
+      font-size: 0.85rem;
+      color: #9ca3af;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.7);
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .post-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .post-thumb {
+        height: 80px;
+      }
+    }
+  </style>
+
+  <!-- Meta/Facebook Pixel placeholder (commented out). -->
+  <!--
+  <script>
+    // fbq('init', 'YOUR_PIXEL_ID');
+    // fbq('track', 'PageView');
+  </script>
+  -->
+</head>
+<body>
+  <div class="site-wrapper">
+    <header>
+      <div class="nav">
+        <div class="logo">
+          <div class="logo-icon">
+            <div class="logo-icon-line"></div>
+          </div>
+          <div>
+            <div class="logo-text-main">ChartLore</div>
+            <div class="logo-text-sub">Master chart patterns</div>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="academy.html">Academy</a>
+          <a href="patterns.html">Patterns</a>
+          <a href="blog.html" class="active">Blog</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <header>
+        <div class="page-kicker">Short, practical notes</div>
+        <h1 class="page-title">ChartLore blog</h1>
+        <p class="page-subtitle">
+          Quick reads focused on turning patterns and theory into decisions:
+          trade reviews, mistakes to avoid, and small ideas you can add to your
+          playbook without changing your whole approach.
+        </p>
+        <div class="blog-meta-row">
+          <span class="meta-pill">Plain‑language notes</span>
+          <span class="meta-pill">No trade calls or signals</span>
+          <span class="meta-pill">Use as a journal template</span>
+        </div>
+      </header>
+
+      <div class="layout">
+        <!-- Blog cards -->
+        <section class="blog-grid" aria-label="Blog posts">
+          <article class="post-card">
+            <div>
+              <div class="post-number">01</div>
+              <div class="post-thumb">
+                Future thumbnail: chart with a clean head and shoulders pattern
+              </div>
+            </div>
+            <div class="post-main">
+              <h2 class="post-title">Reading a head and shoulders without guessing tops</h2>
+              <p class="post-excerpt">
+                Why most traders either jump in too early or too late on reversal patterns,
+                and a simple way to wait for structure instead of guessing the exact top.
+              </p>
+              <div class="post-meta">
+                <span>Category: Patterns</span>
+                <span>Read time: ~5 min</span>
+              </div>
+              <div class="post-footer-row">
+                <a href="#" class="post-link">Read article</a>
+                <span>Draft · Turn this into a full article later.</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="post-card">
+            <div>
+              <div class="post-number">02</div>
+              <div class="post-thumb">
+                Future thumbnail: triangle consolidation on dark chart
+              </div>
+            </div>
+            <div class="post-main">
+              <h2 class="post-title">Three questions to ask before trading any triangle</h2>
+              <p class="post-excerpt">
+                A quick checklist you can run through in under 30 seconds before clicking buy or sell
+                on a triangle breakout, including trend direction and liquidity.
+              </p>
+              <div class="post-meta">
+                <span>Category: Structure</span>
+                <span>Read time: ~4 min</span>
+              </div>
+              <div class="post-footer-row">
+                <a href="#" class="post-link">Read article</a>
+                <span>Outline only for now.</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="post-card">
+            <div>
+              <div class="post-number">03</div>
+              <div class="post-thumb">
+                Future thumbnail: green and red candles showing volatile range
+              </div>
+            </div>
+            <div class="post-main">
+              <h2 class="post-title">When to ignore perfect patterns in bad environments</h2>
+              <p class="post-excerpt">
+                How volatility, news, and time of day can make even textbook setups low quality,
+                and why sometimes the best trade is no trade.
+              </p>
+              <div class="post-meta">
+                <span>Category: Risk</span>
+                <span>Read time: ~6 min</span>
+              </div>
+              <div class="post-footer-row">
+                <a href="#" class="post-link">Read article</a>
+                <span>Use as an idea queue.</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="post-card">
+            <div>
+              <div class="post-number">04</div>
+              <div class="post-thumb">
+                Future thumbnail: simple trade journal screenshot
+              </div>
+            </div>
+            <div class="post-main">
+              <h2 class="post-title">A one‑page journal for pattern‑based trades</h2>
+              <p class="post-excerpt">
+                A minimal journaling template that lets you log pattern, context, risk,
+                and outcome on a single page, without turning trading into homework.
+              </p>
+              <div class="post-meta">
+                <span>Category: Process</span>
+                <span>Read time: ~5 min</span>
+              </div>
+              <div class="post-footer-row">
+                <a href="#" class="post-link">Read article</a>
+                <span>Ready for future expansion.</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+          <div class="sidebar-title">How to use this blog</div>
+          <div class="sidebar-sub">
+            Think of these posts as “chart notes” you can turn into your own rules,
+            not as signals or trade calls.
+          </div>
+          <ul class="sidebar-list">
+            <li><a href="patterns.html">Revisit classical patterns overview</a></li>
+            <li><a href="academy.html">Follow the full Academy path</a></li>
+          </ul>
+
+          <hr style="border:none;border-top:1px solid #1f2933;margin:10px 0;">
+
+          <div class="sidebar-title">Add real thumbnails later</div>
+          <div class="sidebar-note">
+            For each card, you can replace the placeholder block with an actual image:
+            for example a chart screenshot or a royalty‑friendly “trading screen” photo.
+            Adjust the <code>.post-thumb</code> to use <code>&lt;img&gt;</code> tags when you are ready.
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div>© <span id="year"></span> ChartLore. Learn charts the smart way.</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="academy.html">Academy</a>
+          <a href="patterns.html">Patterns</a>
+          <a href="blog.html">Blog</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var span = document.getElementById('year');
+      if (span) span.textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

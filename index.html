@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ChartLore - Master Chart Patterns</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ChartLore - Learn classical chart patterns and trade smarter with clear, free education.">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0a0f1a;
+      color: #e5e7eb;
+    }
+
+    a {
+      text-decoration: none;
+      color: #9ca3af;
+    }
+
+    a:hover {
+      color: #d4a843;
+    }
+
+    .site-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: bold;
+      color: #f9fafb;
+      letter-spacing: 0.04em;
+    }
+
+    .logo-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: radial-gradient(circle at 20% 20%, #facc6b, #d4a843 40%, #0a0f1a 75%);
+      border: 1px solid #fbbf24;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.6), 0 4px 10px rgba(0,0,0,0.7);
+    }
+
+    .logo-icon-line {
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      bottom: 6px;
+      height: 2px;
+      background: linear-gradient(90deg, #22c55e, #f97316);
+      transform: skewX(-16deg);
+      box-shadow: 0 0 6px rgba(34,197,94,0.8);
+    }
+
+    .logo-text-main {
+      font-size: 1.05rem;
+    }
+
+    .logo-text-sub {
+      font-size: 0.7rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+    }
+
+    header {
+      background: #050814;
+      border-bottom: 1px solid #1f2933;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.55);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0;
+      background: #d4a843;
+      transition: width 0.18s ease-out;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a.active {
+      color: #f9fafb;
+      font-weight: 600;
+    }
+
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 20px 40px 20px;
+      flex: 1;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      align-items: center;
+      margin-top: 20px;
+      margin-bottom: 40px;
+    }
+
+    .hero-main {
+      flex: 1 1 260px;
+    }
+
+    .hero-kicker {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #9ca3af;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: 2.2rem;
+      line-height: 1.2;
+      margin: 0 0 10px 0;
+      color: #f9fafb;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: #d1d5db;
+      margin-bottom: 18px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: #d4a843;
+      color: #0a0f1a;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary:hover {
+      background: #e1b95b;
+    }
+
+    .btn-ghost {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid #374151;
+      color: #e5e7eb;
+      background: transparent;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .hero-note {
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+
+    .hero-side {
+      flex: 1 1 260px;
+      background: #111927;
+      border-radius: 12px;
+      padding: 18px 18px 16px 18px;
+      border: 1px solid #1f2933;
+    }
+
+    .hero-side-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #f9fafb;
+      margin-bottom: 8px;
+    }
+
+    .hero-side-sub {
+      font-size: 0.9rem;
+      color: #d1d5db;
+      margin-bottom: 10px;
+    }
+
+    .hero-metric-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+
+    .hero-metric-label {
+      color: #9ca3af;
+    }
+
+    .hero-metric-value {
+      color: #d4a843;
+      font-weight: 600;
+    }
+
+    .hero-chart-placeholder {
+      margin-top: 12px;
+      height: 80px;
+      border-radius: 8px;
+      border: 1px dashed #273549;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-chart-line {
+      position: absolute;
+      left: 4%;
+      right: 4%;
+      top: 50%;
+      height: 2px;
+      background: #1f2933;
+    }
+
+    .hero-chart-path {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 16%;
+      height: 2px;
+      background: #34d399;
+      transform: skewX(-18deg);
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      color: #f9fafb;
+      margin: 0 0 10px 0;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: #9ca3af;
+      margin: 0 0 16px 0;
+    }
+
+    .feature-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: #111927;
+      padding: 18px;
+      border-radius: 10px;
+      border: 1px solid #1f2933;
+      flex: 1 1 260px;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #f9fafb;
+      margin: 0 0 6px 0;
+    }
+
+    .card-body {
+      font-size: 0.9rem;
+      color: #d1d5db;
+      margin: 0 0 8px 0;
+    }
+
+    .card-tag {
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .cta-block {
+      background: #050814;
+      border-radius: 10px;
+      border: 1px solid #1f2933;
+      padding: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .cta-text-main {
+      font-size: 1rem;
+      color: #f9fafb;
+      margin-bottom: 4px;
+    }
+
+    .cta-text-sub {
+      font-size: 0.9rem;
+      color: #d1d5db;
+    }
+
+    footer {
+      border-top: 1px solid #1f2933;
+      background: #050814;
+      padding: 14px 20px;
+      font-size: 0.85rem;
+      color: #9ca3af;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.7);
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 700px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .hero {
+        flex-direction: column;
+      }
+
+      .cta-block {
+        align-items: flex-start;
+      }
+    }
+  </style>
+
+  <!-- Meta/Facebook Pixel placeholder (commented out).
+       Paste your Pixel code here and remove the surrounding comment to activate. -->
+  <!--
+  <script>
+    // Example:
+    // !function(f,b,e,v,n,t,s){
+    //   if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    //   n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    //   if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    //   n.queue=[];t=b.createElement(e);t.async=!0;
+    //   t.src=v;s=b.getElementsByTagName(e)[0];
+    //   s.parentNode.insertBefore(t,s)
+    // }(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    // fbq('init', 'YOUR_PIXEL_ID');
+    // fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img alt="pixel" height="1" width="1" style="display:none"
+         src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=PageView&noscript=1"/>
+  </noscript>
+  -->
+</head>
+<body>
+  <div class="site-wrapper">
+    <header>
+      <div class="nav">
+        <div class="logo">
+          <div class="logo-icon">
+            <div class="logo-icon-line"></div>
+          </div>
+          <div>
+            <div class="logo-text-main">ChartLore</div>
+            <div class="logo-text-sub">Master chart patterns</div>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <a href="index.html" class="active">Home</a>
+          <a href="academy.html">Academy</a>
+          <a href="patterns.html">Patterns</a>
+          <a href="blog.html">Blog</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="hero-main">
+          <div class="hero-kicker">Free chart pattern education</div>
+          <h1 class="hero-title">Master chart patterns. Trade smarter.</h1>
+          <p class="hero-subtitle">
+            Learn how markets move using clear explanations of classical chart patterns,
+            trends, and price behavior. Built for beginners who want real structure before real risk.
+          </p>
+          <div class="hero-cta">
+            <a href="academy.html">
+              <button class="btn-primary">Start learning free</button>
+            </a>
+            <button class="btn-ghost" onclick="window.location.href='patterns.html'">
+              View classical patterns
+            </button>
+          </div>
+          <p class="hero-note">No signup required. Study at your own pace.</p>
+        </div>
+
+        <aside class="hero-side">
+          <div class="hero-side-title">What you’ll build understanding in</div>
+          <div class="hero-side-sub">
+            Think of ChartLore as a roadmap for reading price charts without guesswork.
+          </div>
+          <div class="hero-metric-row">
+            <span class="hero-metric-label">Patterns covered</span>
+            <span class="hero-metric-value">20+ classical setups</span>
+          </div>
+          <div class="hero-metric-row">
+            <span class="hero-metric-label">Lesson format</span>
+            <span class="hero-metric-value">Short, focused modules</span>
+          </div>
+          <div class="hero-metric-row">
+            <span class="hero-metric-label">Designed for</span>
+            <span class="hero-metric-value">New & self-taught traders</span>
+          </div>
+          <div class="hero-chart-placeholder">
+            <div class="hero-chart-line"></div>
+            <div class="hero-chart-path"></div>
+          </div>
+        </aside>
+      </section>
+
+      <section>
+        <h2 class="section-title">What you’ll learn</h2>
+        <p class="section-subtitle">
+          ChartLore focuses on the foundations that most traders skip: structure, context, and discipline.
+        </p>
+        <div class="feature-grid">
+          <article class="card">
+            <h3 class="card-title">Classical chart patterns</h3>
+            <p class="card-body">
+              Understand patterns like head and shoulders, triangles, flags, and breakouts —
+              what they signal, where they fail, and how to read them in real time.
+            </p>
+            <p class="card-tag">Patterns module · Visual examples and rules of thumb</p>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">Market structure & context</h3>
+            <p class="card-body">
+              Learn how trends, ranges, support, resistance, and volume shape price action,
+              so you are not trading each pattern in isolation.
+            </p>
+            <p class="card-tag">Structure module · Support, resistance, trend clarity</p>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">Trading basics that matter</h3>
+            <p class="card-body">
+              Build a practical foundation: risk per trade, basic position sizing,
+              and simple rules for avoiding common beginner mistakes.
+            </p>
+            <p class="card-tag">Foundations module · Risk before reward</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta-block">
+        <div>
+          <div class="cta-text-main">Start your trading journey the right way.</div>
+          <div class="cta-text-sub">
+            Work through structured lessons, then practice spotting patterns on your own charts.
+            No marketing hype, no signal promises — just education.
+          </div>
+        </div>
+        <a href="academy.html">
+          <button class="btn-primary">Go to Academy</button>
+        </a>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div>© <span id="year"></span> ChartLore. Learn charts the smart way.</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="academy.html">Academy</a>
+          <a href="patterns.html">Patterns</a>
+          <a href="blog.html">Blog</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Set current year in footer
+    (function () {
+      var span = document.getElementById('year');
+      if (span) {
+        span.textContent = new Date().getFullYear();
+      }
+    })();
+  </script>
+</body>
+</html>

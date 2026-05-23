@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Classical Chart Patterns - ChartLore</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Classical chart patterns explained in plain language: reversals, continuations, breakouts, and traps for stock and crypto traders.">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0a0f1a;
+      color: #e5e7eb;
+    }
+
+    a {
+      text-decoration: none;
+      color: #9ca3af;
+    }
+
+    a:hover {
+      color: #d4a843;
+    }
+
+    .site-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: bold;
+      color: #f9fafb;
+      letter-spacing: 0.04em;
+    }
+
+    .logo-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: radial-gradient(circle at 20% 20%, #facc6b, #d4a843 40%, #0a0f1a 75%);
+      border: 1px solid #fbbf24;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.6), 0 4px 10px rgba(0,0,0,0.7);
+    }
+
+    .logo-icon-line {
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      bottom: 6px;
+      height: 2px;
+      background: linear-gradient(90deg, #22c55e, #f97316);
+      transform: skewX(-16deg);
+      box-shadow: 0 0 6px rgba(34,197,94,0.8);
+    }
+
+    .logo-text-main {
+      font-size: 1.05rem;
+    }
+
+    .logo-text-sub {
+      font-size: 0.7rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+    }
+
+    header {
+      background: #050814;
+      border-bottom: 1px solid #1f2933;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.55);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0;
+      background: #d4a843;
+      transition: width 0.18s ease-out;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a.active {
+      color: #f9fafb;
+      font-weight: 600;
+    }
+
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 20px 40px 20px;
+      flex: 1;
+    }
+
+    .page-kicker {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #9ca3af;
+      margin-bottom: 8px;
+    }
+
+    .page-title {
+      font-size: 2rem;
+      color: #f9fafb;
+      margin: 0 0 8px 0;
+    }
+
+    .page-subtitle {
+      font-size: 0.98rem;
+      color: #d1d5db;
+      margin: 0 0 18px 0;
+      max-width: 780px;
+    }
+
+    .note-box {
+      background: #050814;
+      border-radius: 10px;
+      border: 1px solid #1f2933;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: #9ca3af;
+      margin-bottom: 18px;
+    }
+
+    .note-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #fbbf24;
+      margin-bottom: 4px;
+    }
+
+    .toc-box {
+      background: #050814;
+      border-radius: 10px;
+      border: 1px solid #1f2933;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: #d1d5db;
+      margin-bottom: 26px;
+    }
+
+    .toc-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.86rem;
+    }
+
+    .toc-list li {
+      margin-bottom: 4px;
+    }
+
+    .toc-num {
+      color: #fbbf24;
+      margin-right: 6px;
+    }
+
+    .patterns-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr);
+      gap: 26px;
+      align-items: flex-start;
+    }
+
+    .article-body {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #d1d5db;
+    }
+
+    .article-body h2 {
+      font-size: 1.15rem;
+      margin-top: 22px;
+      margin-bottom: 8px;
+      color: #f9fafb;
+    }
+
+    .article-body h3 {
+      font-size: 1rem;
+      margin-top: 16px;
+      margin-bottom: 6px;
+      color: #f9fafb;
+    }
+
+    .article-body p {
+      margin: 0 0 10px 0;
+    }
+
+    .article-body ul {
+      margin: 0 0 12px 18px;
+      padding: 0;
+    }
+
+    .article-body li {
+      margin-bottom: 6px;
+    }
+
+    .tag-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tag-pill {
+      font-size: 0.78rem;
+      border-radius: 999px;
+      border: 1px solid #273549;
+      padding: 3px 8px;
+      background: rgba(8,12,24,0.9);
+      color: #9ca3af;
+    }
+
+    .pattern-callout {
+      background: #111927;
+      border-radius: 10px;
+      border: 1px solid #1f2933;
+      padding: 14px 14px 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .pattern-callout-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #f9fafb;
+      margin-bottom: 4px;
+    }
+
+    .pattern-callout-body {
+      font-size: 0.88rem;
+      color: #d1d5db;
+    }
+
+    .visual-example {
+      margin: 8px 0 12px 0;
+      background: #050814;
+      border-radius: 8px;
+      border: 1px dashed #273549;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      color: #9ca3af;
+    }
+
+    .visual-example strong {
+      color: #fbbf24;
+    }
+
+    .sidebar {
+      background: #050814;
+      border-radius: 10px;
+      border: 1px solid #1f2933;
+      padding: 14px;
+      font-size: 0.88rem;
+    }
+
+    .sidebar-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #f9fafb;
+      margin-bottom: 6px;
+    }
+
+    .sidebar-sub {
+      font-size: 0.86rem;
+      color: #9ca3af;
+      margin-bottom: 10px;
+    }
+
+    .sidebar-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 8px 0;
+      font-size: 0.86rem;
+    }
+
+    .sidebar-list li {
+      margin-bottom: 6px;
+    }
+
+    .sidebar-list a {
+      color: #d1d5db;
+    }
+
+    .sidebar-list a:hover {
+      color: #d4a843;
+    }
+
+    .sidebar-note {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-top: 6px;
+    }
+
+    footer {
+      border-top: 1px solid #1f2933;
+      background: #050814;
+      padding: 14px 20px;
+      font-size: 0.85rem;
+      color: #9ca3af;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.7);
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 800px) {
+      .patterns-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+    }
+  </style>
+
+  <!-- Meta/Facebook Pixel placeholder (commented out). -->
+  <!--
+  <script>
+    // fbq('init', 'YOUR_PIXEL_ID');
+    // fbq('track', 'PageView');
+  </script>
+  -->
+</head>
+<body>
+  <div class="site-wrapper">
+    <header>
+      <div class="nav">
+        <div class="logo">
+          <div class="logo-icon">
+            <div class="logo-icon-line"></div>
+          </div>
+          <div>
+            <div class="logo-text-main">ChartLore</div>
+            <div class="logo-text-sub">Master chart patterns</div>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="academy.html">Academy</a>
+          <a href="patterns.html" class="active">Patterns</a>
+          <a href="blog.html">Blog</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <header>
+        <div class="page-kicker">Classical chart pattern education</div>
+        <h1 class="page-title">Classical chart patterns explained</h1>
+        <p class="page-subtitle">
+          This page gives you a practical overview of the major classical patterns:
+          what they suggest, what can go wrong, and how to think about them inside
+          real market structure rather than as magic shapes.
+        </p>
+      </header>
+
+      <div class="note-box">
+        <div class="note-label">Important</div>
+        Chart patterns are a way to describe how price moves. They are not guarantees.
+        The goal is to combine pattern reading with context: trend, volatility, levels,
+        and risk management. No single pattern replaces a trading plan.
+      </div>
+
+      <div class="toc-box">
+        <div class="toc-title">On this page</div>
+        <ul class="toc-list">
+          <li><a href="#sec1"><span class="toc-num">1.</span>Overview: reversals vs continuations</a></li>
+          <li><a href="#sec2"><span class="toc-num">2.</span>Reversal patterns</a></li>
+          <li><a href="#sec3"><span class="toc-num">3.</span>Continuation patterns</a></li>
+          <li><a href="#sec4"><span class="toc-num">4.</span>Breakouts, retests and traps</a></li>
+          <li><a href="#sec5"><span class="toc-num">5.</span>Risk, invalidation and common mistakes</a></li>
+        </ul>
+      </div>
+
+      <div class="patterns-layout">
+        <!-- Main article -->
+        <article class="article-body">
+          <section id="sec1">
+            <h2>1. Overview: reversals vs continuations</h2>
+            <p>
+              Most classical patterns fall into two buckets: reversal patterns and continuation patterns.
+              A reversal pattern suggests that the current trend may be exhausting. A continuation pattern
+              suggests that the trend is pausing before potentially resuming.
+            </p>
+            <p>
+              The same drawing can behave very differently depending on where it forms.
+              A “perfect” pattern against a strong higher‑timeframe trend often fails,
+              while a messy pattern that forms at a key level with trend support can work well.
+            </p>
+          </section>
+
+          <section id="sec2">
+            <h2>2. Reversal patterns</h2>
+            <p>
+              Reversal patterns usually form after a clear prior trend.
+              They matter because they can mark areas where trapped traders are forced to exit,
+              creating strong moves in the opposite direction.
+            </p>
+
+            <div class="pattern-callout">
+              <div class="pattern-callout-title">Head and shoulders (top)</div>
+              <div class="pattern-callout-body">
+                A head and shoulders top forms after an uptrend: left shoulder, higher high (the head),
+                and a lower high (right shoulder). The “neckline” connects the swing lows between shoulders.
+                A decisive break and close below the neckline suggests that buyers are losing control.
+              </div>
+            </div>
+            <div class="visual-example">
+              <strong>Visual idea:</strong> Later, you can insert an image here showing an uptrend making
+              three peaks, with the middle peak highest and a horizontal neckline. A simple line chart
+              screenshot from your platform or a neutral Unsplash‑style “chart” image will work.
+            </div>
+
+            <ul>
+              <li>Works best after a strong, obvious uptrend.</li>
+              <li>Neckline can be horizontal or sloping slightly.</li>
+              <li>Failed patterns often break the neckline briefly and then reverse back above it.</li>
+            </ul>
+
+            <div class="pattern-callout">
+              <div class="pattern-callout-title">Inverse head and shoulders (bottom)</div>
+              <div class="pattern-callout-body">
+                The inverse version appears after a downtrend: a low, a lower low, and a higher low.
+                A break above the neckline suggests that sellers are losing momentum and a base is forming.
+              </div>
+            </div>
+            <div class="visual-example">
+              <strong>Visual idea:</strong> Mirror the previous diagram: three valleys with the middle
+              one lowest, neckline above price, and an arrow pointing up through the neckline.
+            </div>
+
+            <h3>Double tops and double bottoms</h3>
+            <p>
+              Double tops appear when price tests a resistance area twice and fails to break through.
+              Double bottoms mirror the idea at support. These patterns highlight levels where the market
+              clearly reacts, giving you defined risk if you trade around them.
+            </p>
+            <ul>
+              <li>Look for clear “swing” highs or lows, not tiny intrabar wiggles.</li>
+              <li>Distance between the two touches should be meaningful, not back‑to‑back candles.</li>
+              <li>Volume and rejection wicks can add confidence but are not required.</li>
+            </ul>
+            <div class="visual-example">
+              <strong>Visual idea:</strong> Simple M‑shape (double top) and W‑shape (double bottom)
+              overlaid on a basic price line, with the shared level marked as resistance/support.
+            </div>
+          </section>
+
+          <section id="sec3">
+            <h2>3. Continuation patterns</h2>
+            <p>
+              Continuation patterns describe pauses inside an existing trend.
+              Instead of predicting a full reversal, they assume that the dominant
+              trend remains in control unless price proves otherwise.
+            </p>
+
+            <h3>Triangles</h3>
+            <p>
+              Triangles compress price between two boundaries. The basic idea is that
+              range contracts until price is forced to choose a direction.
+            </p>
+            <ul>
+              <li><strong>Ascending triangle:</strong> flat resistance with rising lows; often seen as bullish in an uptrend.</li>
+              <li><strong>Descending triangle:</strong> flat support with lower highs; often seen as bearish in a downtrend.</li>
+              <li><strong>Symmetrical triangle:</strong> lower highs and higher lows; can break either way, so the prior trend matters.</li>
+            </ul>
+            <div class="visual-example">
+              <strong>Visual idea:</strong> Draw a horizontal line on top with multiple touches
+              and a rising trendline underneath for an ascending triangle; reverse for a descending triangle.
+            </div>
+
+            <h3>Flags and pennants</h3>
+            <p>
+              Flags and pennants form after a sharp impulse move. A flag is a small, tilted channel
+              against the trend; a pennant is a tiny triangle. Both represent a brief consolidation
+              where traders digest the previous move.
+            </p>
+            <ul>
+              <li>Start with a clean “flagpole”: an obvious, strong move.</li>
+              <li>Pullback should be relatively shallow and controlled, not a full retrace.</li>
+              <li>Breakouts that occur on very low volume are more likely to fail.</li>
+            </ul>
+            <div class="visual-example">
+              <strong>Visual idea:</strong> One steep bullish move up, then a small downward‑sloping
+              channel, with an arrow continuing in the original direction out of the flag.
+            </div>
+          </section>
+
+          <section id="sec4">
+            <h2>4. Breakouts, retests and traps</h2>
+            <p>
+              The most common mistake with patterns is chasing every breakout.
+              A breakout without context—through a random level, in the middle of a choppy range—has
+              little edge. A breakout that aligns with trend, structure and volume is more interesting.
+            </p>
+            <p>
+              A clean breakout may hold above the broken level and never look back.
+              Other times price will break through, then retest the level from the other side.
+              Traps occur when price briefly breaks a level, triggers entries and stops,
+              and then reverses sharply.
+            </p>
+
+            <ul>
+              <li>Define the key level in advance: neckline, range high/low, or triangle boundary.</li>
+              <li>Decide whether you prefer breakouts (enter on the move) or retests (enter on the pullback).</li>
+              <li>Avoid trading every small flick through the level; wait for confirmation in the form of close and context.</li>
+            </ul>
+            <div class="visual-example">
+              <strong>Visual idea:</strong> One diagram with price moving through resistance and holding above,
+              and another where price pops above, reverses, and closes back below (trap).
+            </div>
+          </section>
+
+          <section id="sec5">
+            <h2>5. Risk, invalidation and common mistakes</h2>
+            <p>
+              Every pattern should have a clear invalidation point: a price area where you admit the idea is wrong.
+              Without that, patterns turn into stories that keep you trapped in losing trades.
+            </p>
+            <ul>
+              <li>Place stops where the pattern is clearly broken, not right on obvious levels where everyone else is.</li>
+              <li>Size trades so a single loss is small relative to your account.</li>
+              <li>Do not increase size just because a pattern “looks perfect”.</li>
+            </ul>
+            <p>
+              The edge comes from combining patterns with structure, not from memorising names.
+              Over time, you will care less about whether something is a textbook pattern and more about
+              what the flow of price is telling you.
+            </p>
+          </section>
+        </article>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+          <div class="sidebar-title">Quick navigation</div>
+          <div class="sidebar-sub">Jump straight to the section you want.</div>
+          <ul class="sidebar-list">
+            <li><a href="#sec1">1. Overview</a></li>
+            <li><a href="#sec2">2. Reversal patterns</a></li>
+            <li><a href="#sec3">3. Continuation patterns</a></li>
+            <li><a href="#sec4">4. Breakouts & traps</a></li>
+            <li><a href="#sec5">5. Risk & mistakes</a></li>
+          </ul>
+
+          <hr style="border: none; border-top: 1px solid #1f2933; margin: 10px 0;">
+
+          <div class="sidebar-title">Where to go next</div>
+          <ul class="sidebar-list">
+            <li><a href="academy.html">ChartLore Academy (structured path)</a></li>
+            <li><a href="academy.html">Foundations: risk & structure modules</a></li>
+          </ul>
+
+          <div class="sidebar-note">
+            Tip: when you add real visuals, take neutral screenshots of your own charts
+            or use royalty‑friendly “trading screen” photos as a backdrop, then draw the pattern on top.
+          </div>
+
+          <hr style="border: none; border-top: 1px solid #1f2933; margin: 10px 0;">
+
+          <div class="sidebar-title">Pattern tags</div>
+          <div class="tag-pill-row">
+            <span class="tag-pill">Reversals</span>
+            <span class="tag-pill">Continuations</span>
+            <span class="tag-pill">Triangles</span>
+            <span class="tag-pill">Flags</span>
+            <span class="tag-pill">Breakouts</span>
+            <span class="tag-pill">Risk</span>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div>© <span id="year"></span> ChartLore. Learn charts the smart way.</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="academy.html">Academy</a>
+          <a href="patterns.html">Patterns</a>
+          <a href="blog.html">Blog</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      
